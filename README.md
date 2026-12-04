@@ -1,8 +1,9 @@
+
 # LETRAS & MÁS
 
 ## Descripción del proyecto
 
-LETRAS & MÁS es un proyecto web desarrollado con Laravel y MySQL. Su objetivo es servir como base para un sistema de gestión de una librería dedicada a la venta de útiles escolares, artículos de librería, peluches y sandalias.
+LETRAS & MÁS es un proyecto web desarrollado con Laravel y MySQL. Está orientado a la gestión de una tienda dedicada a la venta de útiles escolares, artículos de librería, peluches y sandalias.
 
 ## Tecnologías utilizadas
 
@@ -10,18 +11,25 @@ LETRAS & MÁS es un proyecto web desarrollado con Laravel y MySQL. Su objetivo e
 - **Laravel:** 13.45.0
 - **Base de datos:** MySQL 8.4.3
 - **Gestor de dependencias:** Composer
+- **Frontend:** Node.js y NPM
 - **Control de versiones:** Git y GitHub
 - **Entorno de desarrollo:** Laragon
 
-## Requisitos previos
+## Estructura de la base de datos
 
-Antes de instalar el proyecto, se debe contar con:
+El sistema cuenta con las siguientes tablas:
 
-- PHP 8.3 o superior.
-- Composer.
-- MySQL.
-- Node.js y NPM.
-- Git.
+- `users`: usuarios y roles del sistema.
+- `clientes`: información de los clientes.
+- `productos`: catálogo de productos.
+- `pedidos`: pedidos realizados por los clientes.
+- `detalle_pedidos`: productos incluidos en cada pedido.
+
+## Roles del sistema
+
+- **administrador:** administra el sistema.
+- **empleado:** gestiona las operaciones de la tienda.
+- **cliente:** representa a los compradores.
 
 ## Instalación del proyecto
 
@@ -51,7 +59,9 @@ npm install
 
 ### 5. Crear el archivo de entorno
 
-```bash
+En Windows:
+
+```powershell
 copy .env.example .env
 ```
 
@@ -61,11 +71,11 @@ copy .env.example .env
 php artisan key:generate
 ```
 
-### 7. Configurar la base de datos
+### 7. Crear y configurar la base de datos
 
 Crear una base de datos MySQL llamada `letrasymas`.
 
-Después, configurar las siguientes variables en el archivo `.env`:
+Configurar las siguientes variables en el archivo `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -78,13 +88,23 @@ DB_PASSWORD=
 
 Colocar la contraseña local de MySQL en `DB_PASSWORD` si corresponde.
 
-### 8. Ejecutar las migraciones
+### 8. Ejecutar las migraciones y seeders
+
+Para una base de datos nueva:
 
 ```bash
-php artisan migrate
+php artisan migrate --seed
 ```
 
-### 9. Iniciar el servidor de desarrollo
+Este comando crea las tablas y carga los datos de demostración.
+
+### 9. Compilar los recursos frontend
+
+```bash
+npm run build
+```
+
+### 10. Iniciar el servidor
 
 ```bash
 php artisan serve
@@ -93,6 +113,44 @@ php artisan serve
 Abrir en el navegador:
 
 http://127.0.0.1:8000
+
+## Datos de demostración
+
+Los seeders generan los siguientes registros:
+
+| Tabla | Registros |
+|---|---:|
+| Usuarios | 3 |
+| Clientes | 40 |
+| Productos | 15 |
+| Pedidos | 80 |
+| Detalles de pedidos | 158 |
+
+### Cuentas de prueba
+
+| Rol | Correo electrónico |
+|---|---|
+| Administrador | admin@letrasymas.test |
+| Empleado | empleado@letrasymas.test |
+| Cliente | cliente@letrasymas.test |
+
+**Contraseña de demostración:** `password123`
+
+Estas cuentas son únicamente para pruebas locales. Cambiar las contraseñas antes de utilizar el sistema en producción.
+
+## Reglas de integridad de datos
+
+- El DNI del cliente debe ser único y tener 8 dígitos.
+- Los productos pertenecen a una de las categorías permitidas: útiles escolares, peluches o sandalias.
+- El stock de los productos no puede ser negativo.
+- Cada pedido debe estar relacionado con un cliente existente.
+- Cada detalle pertenece a un pedido y a un producto existente.
+- Un producto no puede repetirse dentro del mismo pedido.
+- No se permite eliminar un cliente que tenga pedidos relacionados.
+- No se permite eliminar un producto utilizado en detalles de pedidos.
+- Los totales de los pedidos de demostración coinciden con la suma de sus detalles.
+
+La validación de precios positivos y de cantidades de compra que no superen el stock también debe mantenerse en la lógica de la aplicación.
 
 ## Configuración regional
 
