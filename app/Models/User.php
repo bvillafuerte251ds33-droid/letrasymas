@@ -17,6 +17,18 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    /**
+     * Roles disponibles en LETRAS & MÁS.
+     */
+    public const ROLES = [
+        'administrador',
+        'empleado',
+        'cliente',
+    ];
+
+    /**
+     * Conversiones de atributos.
+     */
     protected function casts(): array
     {
         return [
@@ -26,10 +38,50 @@ class User extends Authenticatable
     }
 
     /**
-     * Un usuario puede tener una ficha de cliente.
+     * Relación con la ficha de cliente.
      */
     public function cliente(): HasOne
     {
         return $this->hasOne(Cliente::class);
+    }
+
+    /**
+     * Relación con la ficha de empleado.
+     */
+    public function empleado(): HasOne
+    {
+        return $this->hasOne(Empleado::class);
+    }
+
+    /**
+     * Comprobar si es administrador.
+     */
+    public function esAdministrador(): bool
+    {
+        return $this->rol === 'administrador';
+    }
+
+    /**
+     * Comprobar si es empleado.
+     */
+    public function esEmpleado(): bool
+    {
+        return $this->rol === 'empleado';
+    }
+
+    /**
+     * Comprobar si es cliente.
+     */
+    public function esCliente(): bool
+    {
+        return $this->rol === 'cliente';
+    }
+
+    /**
+     * Comprobar si tiene alguno de los roles indicados.
+     */
+    public function tieneRol(string ...$roles): bool
+    {
+        return in_array($this->rol, $roles, true);
     }
 }
